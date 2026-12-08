@@ -11,6 +11,7 @@ from src.data.inject import (
     inject_cheats,
     reference_stats
 )
+from src.data.prepare import ID_DTYPES
 
 
 def main():
@@ -30,8 +31,8 @@ def main():
     # Load datasets
     interim = Path(cfg["paths"]["interim_dir"])
 
-    train = pd.read_csv(interim / "train_part.csv")
-    test = pd.read_csv(interim / "test_part.csv")
+    train = pd.read_csv(interim / "train_part.csv", dtype=ID_DTYPES)
+    test = pd.read_csv(interim / "test_part.csv", dtype=ID_DTYPES)
 
     # Process rule 1: no match may be in both parts
     shared = set(train["matchId"]) & set(test["matchId"])
@@ -40,6 +41,12 @@ def main():
         raise SystemExit(
             f"STOP: {len(shared)} matchId values are in both train and test"
         )
+
+    player_ids = pd.concat([train["Id"], test["Id"]], ignore_index=True)
+    if player_ids.isna().any() or player_ids.duplicated().any():
+        raise SystemExit("STOP: missing or duplicate player Id values in the splits")
+    if train["matchId"].isna().any() or test["matchId"].isna().any():
+        raise SystemExit("STOP: missing matchId values in the splits")
 
     # Random seeds
     seed_train = cfg["seed"]
@@ -55,7 +62,7 @@ def main():
 
     # Create output directory
     out_dir = Path(cfg["paths"]["processed_dir"])
-    out_dir.mkdir(parents=True, exist_ok=True)
+    labeled_parts = {}
 
     # Process train and test
     for name, part, seed in [
@@ -81,11 +88,7 @@ def main():
                 f"STOP: injected rows break rules in {name}: {bad_injected}"
             )
 
-        # Save labeled dataset
-        labeled.to_csv(
-            out_dir / f"{name}_labeled.csv",
-            index=False
-        )
+        labeled_parts[name] = labeled
 
         # Count cheat types
         counts = labeled["cheat_type"].value_counts().to_dict()
@@ -99,7 +102,8 @@ def main():
                 part,
                 inj["reference_quantile"]
             ),
-            "violations_in_original_rows": bad_original
+            "violations_in_original_rows": bad_original,
+            "violations_in_injected_rows": bad_injected,
         }
 
         print(
@@ -114,7 +118,11 @@ def main():
                 f"(not our injection): {bad_original}"
             )
 
-    # Save experiment log
+    # Validate both splits before replacing any of the previous outputs.
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for name, labeled in labeled_parts.items():
+        labeled.to_csv(out_dir / f"{name}_labeled.csv", index=False)
+
     with open(
         out_dir / "injection_log.json",
         "w",

@@ -1,47 +1,24 @@
-# All settings of the labeling / injection step live here.
-# Change a value here, never inside the code.
-
-seed: 42                      # base seed: same seed + same input = same output
-
+seed: 42
 paths:
   raw: data/raw/train_V2.csv
-  interim_dir: data/interim   # solo sample + split (before injection)
-  processed_dir: data/processed   # labeled files (after injection)
+  interim_dir: data/interim
+  processed_dir: data/processed
   reports_dir: reports
-
-
 sample:
-    match_types: [solo, solo-fpp]   # solo players only
-    target_rows: 25000              # trial size; later use 250000 ( null = all)
+  match_types: [solo, solo-fpp]
+  target_rows: 25000
 split:
-    
-    test: 0.20                      # share of MATCHES that go to test
-
-
+  test: 0.20
 injection:
-    cheater_ratio: 0.10                     # share of MATCHES that are injected with cheaters
-    type_mix:
-    aimbot: 0.40 
+  cheater_ratio: 0.10
+  type_mix:
+    aimbot: 0.40
     esp: 0.35
-    speedhack: 0.25
-
-severity:
+    speed: 0.25
+  severity:
     low: 0.25
-    high: 1
-
-reference_quantiles: 0.99       #'extreme but human' level , neasured on the clean part
-speed_cap_multiplayer: 2.5      # walk speed bever above 2.5 x the 99 precentile speed
-test_seed_offset: 1000          # test part uses seed + 1000 (independent random draws)
-   
-
-
-# Columns the model must NOT use as features. 
-features_excluded:
-- Id
-- groupId
-- matchId
-- matchType
-- source_id
-- cheat_type
-- cheat_severity
-- is_cheater
+    high: 1.0
+  reference_quantile: 0.99
+  speed_cap_multiplier: 2.5
+  test_seed_offset: 1000
+features_excluded: [Id, groupId, matchId, matchType, source_id, cheat_type, cheat_severity, is_cheater]
