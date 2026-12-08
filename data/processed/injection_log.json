@@ -1,0 +1,93 @@
+{
+  "seed_train": 42,
+  "seed_test": 1042,
+  "injection_config": {
+    "cheater_ratio": 0.1,
+    "type_mix": {
+      "aimbot": 0.4,
+      "esp": 0.35,
+      "speed": 0.25
+    },
+    "severity": {
+      "low": 0.25,
+      "high": 1.0
+    },
+    "reference_quantile": 0.99,
+    "speed_cap_multiplier": 2.5,
+    "test_seed_offset": 1000
+  },
+  "parts": {
+    "train": {
+      "rows": 20123,
+      "cheaters": 2012,
+      "by_type": {
+        "none": 18111,
+        "aimbot": 796,
+        "esp": 698,
+        "speed": 518
+      },
+      "reference_stats_before_injection": {
+        "kills_q": 7.0,
+        "damage_q": 745.5799999999988,
+        "longest_q": 221.71199999999953,
+        "weapons_q": 10.0,
+        "speed_q": 2.4656724489079287,
+        "hs_rate_mean": 0.25164988142138994
+      },
+      "violations_in_original_rows": {
+        "headshotKills > kills": 0,
+        "killStreaks > kills": 0,
+        "kills > numGroups - 1": 0,
+        "kills > 0 but longestKill = 0": 71,
+        "negative value": 0,
+        "winPlacePerc outside 0-1": 0,
+        "killPlace < 1": 0
+      },
+      "violations_in_injected_rows": {
+        "headshotKills > kills": 0,
+        "killStreaks > kills": 0,
+        "kills > numGroups - 1": 0,
+        "kills > 0 but longestKill = 0": 0,
+        "negative value": 0,
+        "winPlacePerc outside 0-1": 0,
+        "killPlace < 1": 0
+      }
+    },
+    "test": {
+      "rows": 4935,
+      "cheaters": 494,
+      "by_type": {
+        "none": 4441,
+        "esp": 194,
+        "aimbot": 188,
+        "speed": 112
+      },
+      "reference_stats_before_injection": {
+        "kills_q": 7.0,
+        "damage_q": 758.8939999999991,
+        "longest_q": 216.16399999999996,
+        "weapons_q": 11.0,
+        "speed_q": 2.386760757349327,
+        "hs_rate_mean": 0.24033315684876028
+      },
+      "violations_in_original_rows": {
+        "headshotKills > kills": 0,
+        "killStreaks > kills": 0,
+        "kills > numGroups - 1": 0,
+        "kills > 0 but longestKill = 0": 8,
+        "negative value": 0,
+        "winPlacePerc outside 0-1": 0,
+        "killPlace < 1": 0
+      },
+      "violations_in_injected_rows": {
+        "headshotKills > kills": 0,
+        "killStreaks > kills": 0,
+        "kills > numGroups - 1": 0,
+        "kills > 0 but longestKill = 0": 0,
+        "negative value": 0,
+        "winPlacePerc outside 0-1": 0,
+        "killPlace < 1": 0
+      }
+    }
+  }
+}
