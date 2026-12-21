@@ -79,7 +79,7 @@ Best-F1 threshold per model. It is chosen on the same out-of-fold predictions, s
 
 ## False-positive review (median engineered values per outcome)
 
-| model | XGBoost TN | XGBoost FP | XGBoost FN | XGBoost TP | Random Forest TN | Random Forest FP | Random Forest FN | Random Forest TP |
+| feature | XGBoost TN | XGBoost FP | XGBoost FN | XGBoost TP | Random Forest TN | Random Forest FP | Random Forest FN | Random Forest TP |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | kills | 0.00 | 3.00 | 3.00 | 3.00 | 0.00 | 3.00 | 3.00 | 3.00 |
 | headshotKills | 0.00 | 1.00 | 1.00 | 1.00 | 0.00 | 1.00 | 1.00 | 1.00 |

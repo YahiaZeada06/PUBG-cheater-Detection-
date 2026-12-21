@@ -1,0 +1,15 @@
+feature,TN,FP,FN,TP
+kills,0.0,3.0,2.0,3.0
+headshotKills,0.0,1.0,0.0,1.0
+killStreaks,0.0,1.0,1.0,1.0
+damageDealt,66.605,342.4,226.8284,350.623
+longestKill,0.0,42.17,41.7951,51.5682
+walkDistance,464.55,1140.0,886.3,1342.0
+weaponsAcquired,3.0,5.0,4.0,4.0
+matchDuration,1453.0,1438.0,1476.0,1460.0
+winPlacePerc,0.4688,0.7423,0.6627,0.6842
+headshot_share,0.0,0.4,0.0,0.3333
+kills_per_minute,0.0,0.13,0.0863,0.1263
+damage_per_minute,2.4987,13.9716,9.3587,12.9616
+walk_m_per_second,0.2865,0.6982,0.5663,0.8069
+rows,4348.0,93.0,111.0,383.0

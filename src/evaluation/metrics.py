@@ -137,4 +137,5 @@ def false_positive_profile(X_raw, y_true, y_prob, threshold=0.5):
     table = table.reindex(columns=[c for c in ("TN", "FP", "FN", "TP") if c in table.columns])
     counts = pd.Series(outcome).value_counts()
     table.loc["rows"] = [counts.get(c, 0) for c in table.columns]
+    table.index.name = "feature"
     return table
