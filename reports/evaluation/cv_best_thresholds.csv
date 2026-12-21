@@ -1,0 +1,9 @@
+,f1_at_0.5,best_threshold,f1_at_best,precision_at_best,recall_at_best,fpr_at_best
+XGBoost,0.8366,0.77,0.8472,0.8861,0.8116,0.0116
+Random Forest,0.8245,0.51,0.8253,0.8008,0.8514,0.0235
+Decision Tree (Entropy),0.7501,0.99,0.7501,0.7605,0.7401,0.0259
+Decision Tree (Gini),0.7405,0.99,0.7405,0.7517,0.7296,0.0268
+Logistic Regression,0.5302,0.72,0.5639,0.4949,0.6551,0.0743
+Gaussian NB,0.5103,0.97,0.531,0.4352,0.6809,0.0982
+Multinomial NB,0.4243,0.49,0.4285,0.2961,0.7749,0.2046
+Bernoulli NB,0.2994,0.99,0.4223,0.3077,0.673,0.1682
