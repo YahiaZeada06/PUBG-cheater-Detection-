@@ -1,0 +1,8 @@
+__pycache__/
+.pytest_cache/
+.venv/
+.pipeline-deps/
+/data/interim/train_part.csv
+/data/interim/test_part.csv
+/data/processed/train_labeled.csv
+/data/processed/test_labeled.csv
