@@ -1,0 +1,172 @@
+PUBG GUI - Manual Prediction Test Cases
+
+Launch from the project root:
+.\.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
+
+In the sidebar select XGBoost (tuned) and set the threshold to 0.65.
+For each case, click the named preset (if any), or enter all the values
+under Enter stats yourself and click Check player. Compare the score and
+verdict. Scores are rounded GUI outputs for the current final_model.joblib;
+a different model or a retrained version may give different scores.
+These are demo inputs, not confirmed examples of real cheating.
+
+TC01 - Typical player
+  Kills: 1
+  Headshot kills: 0
+  Kill streaks: 1
+  Damage dealt: 110.0
+  Longest kill (m): 18.0
+  Walk distance (m): 750.0
+  Weapons picked up: 3
+  Match length (s): 1450
+  Final placement: 0.48
+  Expected: 1% | No flag
+
+TC02 - Aimbot
+  Kills: 5
+  Headshot kills: 4
+  Kill streaks: 2
+  Damage dealt: 520.0
+  Longest kill (m): 110.0
+  Walk distance (m): 600.0
+  Weapons picked up: 3
+  Match length (s): 1450
+  Final placement: 0.7
+  Expected: 100% | Flagged for review
+
+TC03 - Wallhack
+  Kills: 4
+  Headshot kills: 1
+  Kill streaks: 2
+  Damage dealt: 420.0
+  Longest kill (m): 30.0
+  Walk distance (m): 550.0
+  Weapons picked up: 3
+  Match length (s): 1450
+  Final placement: 0.7
+  Expected: 94% | Flagged for review
+
+TC04 - Speed hack
+  Kills: 0
+  Headshot kills: 0
+  Kill streaks: 0
+  Damage dealt: 70.0
+  Longest kill (m): 0.0
+  Walk distance (m): 5900.0
+  Weapons picked up: 5
+  Match length (s): 1450
+  Final placement: 0.7
+  Expected: 100% | Flagged for review
+
+TC05 - Manual: zero kills
+  Kills: 0
+  Headshot kills: 0
+  Kill streaks: 0
+  Damage dealt: 20.0
+  Longest kill (m): 0.0
+  Walk distance (m): 500.0
+  Weapons picked up: 2
+  Match length (s): 1200
+  Final placement: 0.25
+  Expected: 0% | No flag
+
+TC06 - Invalid headshot count
+  Use the TC01 values, but enter 2 headshot kills with only 1 kill.
+  Expected: Headshot kills cannot be more than kills. No score shown.
+
+TC07 - Change the flagging threshold without changing inputs
+  Click Wallhack, then raise the sidebar threshold from 0.65 to 0.95.
+  Expected: score stays at 94%; verdict changes from
+  Flagged for review to Close to the line. Restore 0.65 afterward.
+
+
+HELD-OUT MATCH EXAMPLES (not GUI presets)
+
+Use XGBoost (tuned) at threshold 0.65. Enter the nine values in
+Enter stats yourself, then click Check player. The app displays whole
+percentages; it decides the verdict using the unrounded score.
+
+Source: data/processed/test_labeled.csv. Row numbers are 1-based data
+rows, excluding the header. These selected examples illustrate different
+outcomes; do not use them to estimate accuracy. Original means no cheat
+was injected, not verified clean. Modified rows have synthetic labels,
+not confirmed real-world cheats.
+Model SHA-256: 8e7ea3325e312a4e1b4bbed6c76164436df50685e98015f83369bd02f17fd726
+
+H01 - True negative | test row 2946
+  Dataset label: Original gameplay (label 0)
+  Kills: 3
+  Headshot kills: 0
+  Kill streaks: 1
+  Damage dealt: 323.6
+  Longest kill (m): 43.36
+  Walk distance (m): 1472.0
+  Weapons picked up: 6
+  Match length (s): 1548
+  Final placement: 0.7188
+  Expected GUI: 10% | No flag
+
+H02 - False positive | test row 199
+  Dataset label: Original gameplay (label 0)
+  Kills: 4
+  Headshot kills: 1
+  Kill streaks: 2
+  Damage dealt: 383.9
+  Longest kill (m): 60.63
+  Walk distance (m): 1747.0
+  Weapons picked up: 7
+  Match length (s): 1372
+  Final placement: 0.8977
+  Expected GUI: 79% | Flagged for review
+
+H03 - True positive | test row 2584
+  Dataset label: Synthetically modified: aimbot (label 1)
+  Kills: 2
+  Headshot kills: 1
+  Kill streaks: 1
+  Damage dealt: 181.86498611369075
+  Longest kill (m): 37.676525950279824
+  Walk distance (m): 590.2
+  Weapons picked up: 7
+  Match length (s): 1445
+  Final placement: 0.6160851878333169
+  Expected GUI: 89% | Flagged for review
+
+H04 - True positive | test row 4857
+  Dataset label: Synthetically modified: esp (label 1)
+  Kills: 11
+  Headshot kills: 4
+  Kill streaks: 4
+  Damage dealt: 1279.2850580696581
+  Longest kill (m): 381.7
+  Walk distance (m): 4118.0
+  Weapons picked up: 6
+  Match length (s): 1876
+  Final placement: 0.987403322300686
+  Expected GUI: 83% | Flagged for review
+
+H05 - True positive | test row 777
+  Dataset label: Synthetically modified: speed (label 1)
+  Kills: 0
+  Headshot kills: 0
+  Kill streaks: 0
+  Damage dealt: 0.0
+  Longest kill (m): 0.0
+  Walk distance (m): 3762.373640366239
+  Weapons picked up: 1
+  Match length (s): 1385
+  Final placement: 0.2073322782575909
+  Expected GUI: 93% | Flagged for review
+
+H06 - False negative | test row 4843
+  Dataset label: Synthetically modified: esp (label 1)
+  Kills: 3
+  Headshot kills: 2
+  Kill streaks: 1
+  Damage dealt: 343.2
+  Longest kill (m): 3.035
+  Walk distance (m): 635.9
+  Weapons picked up: 5
+  Match length (s): 1391
+  Final placement: 0.6527658038733826
+  Expected GUI: 52% | Close to the line

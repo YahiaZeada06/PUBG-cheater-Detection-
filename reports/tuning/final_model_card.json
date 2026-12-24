@@ -1,0 +1,133 @@
+{
+  "final_model": "XGBoost",
+  "best_course_model": "Random Forest",
+  "inputs": [
+    "kills",
+    "headshotKills",
+    "killStreaks",
+    "damageDealt",
+    "longestKill",
+    "walkDistance",
+    "weaponsAcquired",
+    "matchDuration",
+    "winPlacePerc"
+  ],
+  "engineered_features": [
+    "headshot_share",
+    "kills_per_minute",
+    "damage_per_minute",
+    "walk_m_per_second"
+  ],
+  "label": "is_cheater (0 = original row, 1 = injected row)",
+  "output": "probability that the row is an injected (cheating-pattern) row; a risk signal, not proof",
+  "models": {
+    "final_model": {
+      "name": "XGBoost",
+      "file": "final_model.joblib",
+      "threshold": 0.65,
+      "best_params": {
+        "colsample_bytree": 1.0,
+        "learning_rate": 0.1,
+        "max_depth": 6,
+        "min_child_weight": 1,
+        "n_estimators": 400,
+        "subsample": 0.8
+      },
+      "cv": {
+        "accuracy": 0.9691,
+        "precision": 0.8263,
+        "recall": 0.8738,
+        "f1": 0.8494,
+        "roc_auc": 0.9891,
+        "pr_auc": 0.932
+      },
+      "cv_out_of_fold_at_threshold": {
+        "accuracy": 0.9708,
+        "precision": 0.8663,
+        "recall": 0.8375,
+        "f1": 0.8517,
+        "roc_auc": 0.9891,
+        "pr_auc": 0.932,
+        "balanced_accuracy": 0.9116,
+        "false_positive_rate": 0.0144,
+        "TN": 17851.0,
+        "FP": 260.0,
+        "FN": 327.0,
+        "TP": 1685.0,
+        "threshold": 0.65
+      },
+      "test": {
+        "accuracy": 0.969,
+        "precision": 0.8698,
+        "recall": 0.8117,
+        "f1": 0.8398,
+        "roc_auc": 0.9808,
+        "pr_auc": 0.9101,
+        "balanced_accuracy": 0.8991,
+        "false_positive_rate": 0.0135,
+        "TN": 4381.0,
+        "FP": 60.0,
+        "FN": 93.0,
+        "TP": 401.0,
+        "threshold": 0.65
+      }
+    },
+    "best_course_model": {
+      "name": "Random Forest",
+      "file": "best_course_model.joblib",
+      "threshold": 0.51,
+      "best_params": {
+        "max_depth": null,
+        "max_features": "sqrt",
+        "min_samples_leaf": 1,
+        "n_estimators": 800
+      },
+      "cv": {
+        "accuracy": 0.965,
+        "precision": 0.8049,
+        "recall": 0.8562,
+        "f1": 0.8297,
+        "roc_auc": 0.9854,
+        "pr_auc": 0.9109
+      },
+      "cv_out_of_fold_at_threshold": {
+        "accuracy": 0.9652,
+        "precision": 0.8105,
+        "recall": 0.8504,
+        "f1": 0.83,
+        "roc_auc": 0.9855,
+        "pr_auc": 0.9112,
+        "balanced_accuracy": 0.9142,
+        "false_positive_rate": 0.0221,
+        "TN": 17711.0,
+        "FP": 400.0,
+        "FN": 301.0,
+        "TP": 1711.0,
+        "threshold": 0.51
+      },
+      "test": {
+        "accuracy": 0.9587,
+        "precision": 0.8046,
+        "recall": 0.7753,
+        "f1": 0.7897,
+        "roc_auc": 0.9738,
+        "pr_auc": 0.8765,
+        "balanced_accuracy": 0.8772,
+        "false_positive_rate": 0.0209,
+        "TN": 4348.0,
+        "FP": 93.0,
+        "FN": 111.0,
+        "TP": 383.0,
+        "threshold": 0.51
+      }
+    }
+  },
+  "cv": "GridSearchCV, GroupKFold(n_splits=5) by matchId, refit=f1",
+  "class_balance": "balanced sample weights recomputed on every fit (BalancedClassifier)",
+  "threshold_rule": "best F1 on out-of-fold training predictions (test set not used)",
+  "seed": 42,
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.5.0"
+  }
+}
