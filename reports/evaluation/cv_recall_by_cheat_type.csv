@@ -1,0 +1,9 @@
+,aimbot,esp,speed
+XGBoost,0.9171,0.7779,0.9865
+Random Forest,0.8932,0.7135,0.9903
+Decision Tree (Entropy),0.7864,0.563,0.9073
+Decision Tree (Gini),0.7726,0.543,0.9151
+Logistic Regression,0.9183,0.6834,0.9517
+Gaussian NB,0.8618,0.5387,0.9923
+Multinomial NB,0.9661,0.7063,0.3842
+Bernoulli NB,0.9987,0.9943,0.4054

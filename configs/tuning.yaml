@@ -1,0 +1,45 @@
+# GridSearchCV settings (Khalifa). Used by `python -m src.models.tune`.
+# Parameter names are the classifier's own; the code adds the pipeline prefix
+# `classifier__estimator__`. A list of dicts means several sub-grids.
+seed: 42
+cv:
+  splitter: GroupKFold        # groups = matchId, same folds as notebook 03
+  n_splits: 5
+refit_metric: f1              # model + hyperparameters chosen by mean CV F1 (threshold 0.5)
+scoring: [f1, roc_auc, average_precision, precision, recall, accuracy]
+threshold:
+  rule: best_f1_out_of_fold   # chosen on training out-of-fold predictions only
+  max_false_positive_rate: null
+
+grids:
+  Logistic Regression:
+    - {C: [0.001, 0.01, 0.1, 1, 10, 100], l1_ratio: [0.0], solver: [lbfgs]}   # L2
+    - {C: [0.001, 0.01, 0.1, 1, 10, 100], l1_ratio: [1.0], solver: [liblinear]} # L1
+  Gaussian NB:
+    var_smoothing: [1.0e-12, 1.0e-10, 1.0e-9, 1.0e-8, 1.0e-6, 1.0e-4, 1.0e-3, 1.0e-2, 0.03, 0.1, 0.3, 1.0]
+  Bernoulli NB:
+    alpha: [0.0001, 0.001, 0.01, 0.1, 1.0, 10.0]
+    binarize: [0.0, 0.5, 1.0, 2.0, 3.0, 5.0, 8.0]   # cut-off on robust-scaled values (0 = training median; must be >= 0)
+  Multinomial NB:
+    alpha: [0.001, 0.01, 0.1, 1.0, 5.0, 10.0, 30.0, 100.0, 300.0]
+    fit_prior: [true, false]
+  Decision Tree (Gini):
+    max_depth: [4, 6, 8, 10, 12, 16, null]
+    min_samples_leaf: [1, 5, 10, 20, 50]
+    ccp_alpha: [0.0, 0.0001, 0.0005, 0.001]        # cost-complexity pruning
+  Decision Tree (Entropy):
+    max_depth: [4, 6, 8, 10, 12, 16, null]
+    min_samples_leaf: [1, 5, 10, 20, 50]
+    ccp_alpha: [0.0, 0.0001, 0.0005, 0.001]
+  Random Forest:
+    n_estimators: [200, 400, 800]
+    max_depth: [null, 12, 20]
+    min_samples_leaf: [1, 2, 5]
+    max_features: [sqrt, 0.5]
+  XGBoost:
+    n_estimators: [200, 400, 800]
+    max_depth: [4, 6, 8]
+    learning_rate: [0.05, 0.1, 0.2]
+    subsample: [0.8, 1.0]
+    colsample_bytree: [0.8, 1.0]
+    min_child_weight: [1, 5]

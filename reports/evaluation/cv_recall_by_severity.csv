@@ -1,0 +1,9 @@
+,low (0.25-0.5],medium (0.5-0.75],high (0.75-1.0]
+XGBoost,0.7671,0.9272,0.9796
+Random Forest,0.7085,0.9105,0.9654
+Decision Tree (Entropy),0.6248,0.7587,0.8506
+Decision Tree (Gini),0.5816,0.7557,0.8695
+Logistic Regression,0.7406,0.8558,0.9528
+Gaussian NB,0.6039,0.8194,0.9481
+Multinomial NB,0.6625,0.7602,0.7626
+Bernoulli NB,0.834,0.8725,0.827
