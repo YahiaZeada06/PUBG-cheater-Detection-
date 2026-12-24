@@ -9,3 +9,12 @@ __pycache__/
 
 # Trained model artifacts (regenerate with the notebooks / src scripts)
 /models/
+
+
+.vscode
+
+.streamlit
+
+.pipeline-deps
+
+.agents

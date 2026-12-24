@@ -13,6 +13,10 @@ import joblib
 import numpy as np
 import pandas as pd
 import streamlit as st
+from streamlit import runtime
+
+if __name__ == "__main__" and not runtime.exists():
+    raise SystemExit("Launch this app with: python -m streamlit run app/streamlit_app.py")
 
 ROOT = Path(__file__).resolve().parents[1]
 for path in (ROOT, ROOT / "app"):
@@ -231,7 +235,11 @@ for field, value in defaults().items():
 available = sorted(p.name for p in MODELS_DIR.glob("*.joblib"))
 if not available:
     st.title("PUBG cheater detection")
-    st.error("No saved model in models/. Run notebooks/03_model_comparison.ipynb, then reload this page.")
+    st.error(
+        "No saved models found in models/. Run notebooks/03_model_comparison.ipynb "
+        "or run `python -m src.models.tune` from the repository root to export a model, "
+        "then reload this page."
+    )
     st.stop()
 
 catalog = load_catalog()
